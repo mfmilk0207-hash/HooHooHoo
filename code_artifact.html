@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 貞儀聖誕喬遷趴趴趴｜聖誕暖屋電子邀請函</title>
+
+  <!-- LINE / 社群軟體網址預覽卡片設定 (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄 貞儀聖誕喬遷趴趴趴｜12/25 17:30 聖誕暖屋邀請函" />
+  <meta property="og:description" content="Ho Ho Ho～ 🎅 聖誕節一起來貞儀的新家暖屋開趴吧！每人一道主食＋紅綠零食大對決，快點開邀請函卡位！" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              950: '#0a1f16',
+              900: '#102e21',
+              800: '#184230',
+              700: '#215941',
+            },
+            burgundy: {
+              800: '#6e1622',
+              700: '#8b1e2d',
+              600: '#a82638',
+            },
+            cream: {
+              50: '#fdfaf3',
+              100: '#f8f1e3',
+              200: '#efe2c6',
+            },
+            gold: {
+              300: '#f3d88b',
+              400: '#e5be53',
+              500: '#cca033',
+              600: '#a67c1e',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基礎背景與質感紋理 */
+    body {
+      background: radial-gradient(circle at top center, #184230 0%, #0d261b 55%, #07160f 100%);
+      color: #2b2118;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 羊皮紙細緻質感 */
+    .parchment-card {
+      background-color: #fdfaf3;
+      background-image:
+        radial-gradient(rgba(204, 160, 51, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(139, 30, 45, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(229, 190, 83, 0.45),
+        inset 0 0 40px rgba(239, 226, 198, 0.7);
+    }
+
+    /* 金箔漸層文字 */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #a67c1e 0%, #e5be53 35%, #b88924 65%, #f3d88b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 聖誕串燈閃爍動畫 */
+    @keyframes twinkleWarm {
+      0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 8px #ffdf73); }
+      50% { opacity: 0.45; transform: scale(0.88); filter: drop-shadow(0 0 2px #ffdf73); }
+    }
+    @keyframes twinkleRed {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); filter: drop-shadow(0 0 3px #ff5c77); }
+      50% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 10px #ff5c77); }
+    }
+    .bulb-warm { animation: twinkleWarm 2.4s infinite ease-in-out; }
+    .bulb-red { animation: twinkleRed 2.8s infinite ease-in-out; }
+
+    /* 信封開啟動畫與火漆章脈動 */
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 190, 83, 0.7); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(229, 190, 83, 0); }
+    }
+    .wax-seal {
+      animation: sealPulse 2.2s infinite ease-in-out;
+      background: radial-gradient(circle at 30% 30%, #b8293d, #6e1622 75%, #4a0d15 100%);
+    }
+
+    /* 卡片浮現動畫 */
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal {
+      animation: revealUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 飄雪畫布 */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a1f16; }
+    ::-webkit-scrollbar-thumb { background: #a67c1e; border-radius: 9999px; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-700 selection:text-cream-50">
+
+  <!-- 飄雪背景畫布 -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- 頂部聖誕燈串裝飾 -->
+  <header class="fixed top-0 left-0 right-0 z-30 pointer-events-none overflow-hidden">
+    <svg class="w-full h-14 sm:h-16" viewBox="0 0 1200 70" preserveAspectRatio="none">
+      <!-- 燈串電線 -->
+      <path d="M-10,8 Q150,42 300,12 T600,14 T900,12 T1210,10" fill="none" stroke="#1f3b2c" stroke-width="3" />
+      <!-- 燈泡群 -->
+      <g>
+        <circle cx="80" cy="24" r="6" fill="#ffd966" class="bulb-warm" />
+        <circle cx="180" cy="28" r="6" fill="#ff5964" class="bulb-red" />
+        <circle cx="290" cy="14" r="6" fill="#ffd966" class="bulb-warm" style="animation-delay: 0.6s;" />
+        <circle cx="410" cy="24" r="6" fill="#6ee7b7" class="bulb-warm" style="animation-delay: 1.1s;" />
+        <circle cx="530" cy="22" r="6" fill="#ff5964" class="bulb-red" style="animation-delay: 0.4s;" />
+        <circle cx="660" cy="22" r="6" fill="#ffd966" class="bulb-warm" style="animation-delay: 0.9s;" />
+        <circle cx="790" cy="24" r="6" fill="#ff5964" class="bulb-red" style="animation-delay: 1.3s;" />
+        <circle cx="910" cy="14" r="6" fill="#ffd966" class="bulb-warm" style="animation-delay: 0.2s;" />
+        <circle cx="1030" cy="25" r="6" fill="#6ee7b7" class="bulb-warm" style="animation-delay: 0.8s;" />
+        <circle cx="1130" cy="18" r="6" fill="#ff5964" class="bulb-red" style="animation-delay: 0.5s;" />
+      </g>
+    </svg>
+  </header>
+
+  <!-- 右上角漂浮控制列：聖誕音樂音效 / 雪花開關 -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <button id="toggle-music-btn" onclick="toggleFestiveMusic()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pine-900/90 hover:bg-pine-800 text-gold-300 border border-gold-500/50 shadow-lg backdrop-blur-md text-xs sm:text-sm font-medium transition active:scale-95" title="開啟或關閉聖誕八音盒音效">
+      <span id="music-icon">🔕</span>
+      <span id="music-label">聖誕鈴聲</span>
+    </button>
+    <button id="toggle-snow-btn" onclick="toggleSnow()" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-pine-900/90 hover:bg-pine-800 text-cream-100 border border-gold-500/40 shadow-lg backdrop-blur-md text-xs sm:text-sm font-medium transition active:scale-95" title="切換飄雪效果">
+      <span>❄️</span>
+      <span class="hidden sm:inline">飄雪</span>
+    </button>
+  </div>
+
+  <!-- 入口互動：聖誕火漆封蠟邀請信封 (點擊拆封) -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-pine-950/95 backdrop-blur-md transition-opacity duration-700">
+    <div class="relative w-full max-w-md rounded-3xl p-8 sm:p-10 text-center border-2 border-gold-500/60 bg-gradient-to-b from-pine-900 to-pine-950 shadow-2xl">
+      <!-- 角落冬青葉裝飾 -->
+      <div class="text-3xl mb-3">🎄✨🏠</div>
+      <p class="text-gold-300 tracking-widest text-xs uppercase font-semibold mb-2">CHRISTMAS HOUSEWARMING INVITATION</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-cream-50 mb-3 leading-snug">
+        您有一封來自<span class="text-gold-400">貞儀</span>的<br/>聖誕暖屋派對邀請函
+      </h1>
+      <p class="text-cream-200/80 text-sm mb-8">
+        12 月 25 日 17:30 · 誠摯邀請您共度溫馨聖誕喬遷夜
+      </p>
+
+      <!-- 火漆封蠟開啟按鈕 -->
+      <button onclick="openInvitation()" class="wax-seal group relative mx-auto w-28 h-28 rounded-full border-4 border-gold-400/80 flex flex-col items-center justify-center text-cream-50 cursor-pointer transition-transform hover:scale-105 active:scale-95">
+        <span class="text-3xl mb-0.5 group-hover:rotate-12 transition-transform">🎅</span>
+        <span class="font-serif text-xs font-bold tracking-wider text-gold-300">點擊拆封</span>
+      </button>
+
+      <p class="mt-6 text-xs text-cream-200/60">
+        點擊上方火漆章開啟邀請函（同時可啟用溫馨聖誕音樂 🎶）
+      </p>
+    </div>
+  </div>
+
+  <!-- 主邀請函內容區 -->
+  <main id="main-invitation" class="relative z-10 max-w-2xl mx-auto px-4 pt-16 pb-20 sm:pt-20 sm:pb-24 opacity-0 transition-opacity duration-700">
+    
+    <!-- 豪華羊皮紙卡片 -->
+    <article class="parchment-card relative rounded-3xl p-6 sm:p-10 md:p-12 border-2 border-gold-500/70">
+      
+      <!-- 內層金色細邊框 -->
+      <div class="border border-gold-500/40 rounded-2xl p-5 sm:p-8 relative">
+        
+        <!-- 四角聖誕裝飾徽章 -->
+        <div class="flex justify-between items-center text-xl sm:text-2xl mb-4 select-none">
+          <span>🌿🍒</span>
+          <span class="text-xs tracking-[0.25em] text-gold-600 font-bold uppercase">MERRY CHRISTMAS &amp; NEW HOME</span>
+          <span>🍒🌿</span>
+        </div>
+
+        <!-- 1. 招呼語 Header / Greeting -->
+        <div class="text-center mb-8">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-burgundy-700/10 border border-burgundy-700/20 text-burgundy-800 text-xs sm:text-sm font-bold mb-4">
+            ✨ 聖誕節 × 新居落成 雙重喜悅 ✨
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-black text-burgundy-800 leading-relaxed tracking-wide">
+            Ho Ho Ho～ 🎅<br />
+            聖誕節一起來貞儀的新家暖屋開趴吧！🥂✨
+          </h1>
+        </div>
+
+        <!-- 金色分隔線 -->
+        <div class="flex items-center justify-center gap-3 my-6">
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+          <span class="text-gold-600 text-lg">❄️ 🎄 ❄️</span>
+          <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+        </div>
+
+        <!-- 2 & 3. 活動主題 & 派對日期資訊卡 -->
+        <section class="grid grid-cols-1 gap-3.5 mb-8">
+          <div class="rounded-2xl bg-pine-900 text-cream-50 p-4 sm:p-5 border border-gold-500/50 shadow-md flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-pine-800 border border-gold-400/40 flex items-center justify-center text-2xl shrink-0">
+              🏠
+            </div>
+            <div>
+              <p class="text-xs text-gold-300 font-medium tracking-wider mb-0.5">PARTY THEME</p>
+              <p class="font-serif text-lg sm:text-xl font-bold text-cream-50">
+                🏠 活動主題：貞儀聖誕喬遷趴趴趴
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-burgundy-800 text-cream-50 p-4 sm:p-5 border border-gold-500/50 shadow-md flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-burgundy-700 border border-gold-400/40 flex items-center justify-center text-2xl shrink-0">
+              🗓️
+            </div>
+            <div>
+              <p class="text-xs text-gold-300 font-medium tracking-wider mb-0.5">DATE &amp; TIME</p>
+              <p class="font-serif text-base sm:text-lg font-bold text-cream-50">
+                🗓️ 派對時間：12 月 25 日（五）17:30
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 派對兩大任務 -->
+        <section class="mb-9">
+          <div class="text-center mb-5">
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-pine-900 inline-flex items-center gap-2">
+              <span>✨ 派對兩大任務 ✨</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1">準備好你的拿手好菜與挖寶零食，一起點亮聖誕夜！</p>
+          </div>
+
+          <div class="space-y-5">
+            <!-- 任務一：【暖胃主食局】 -->
+            <div class="rounded-2xl bg-cream-100/90 border-2 border-pine-800/20 p-5 sm:p-6 shadow-sm relative overflow-hidden">
+              <div class="absolute top-0 right-0 px-3 py-1 bg-pine-800 text-gold-300 text-xs font-bold rounded-bl-xl">
+                MISSION 01
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-pine-900 mb-2 pr-20">
+                1️⃣ 【暖胃主食局】
+              </h3>
+              <p class="text-stone-800 text-sm sm:text-base leading-relaxed font-medium mb-4">
+                每人帶「一道主食」來分享，留言區先喊先贏，避免撞菜！
+              </p>
+
+              <!-- 互動小工具：主食靈感轉盤 / 推薦標籤 -->
+              <div class="bg-white/80 rounded-xl p-3.5 border border-gold-500/30">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs font-bold text-pine-800 flex items-center gap-1">
+                    🍽️ 沒靈感嗎？點選標籤或抽一道主食：
+                  </span>
+                  <button type="button" onclick="spinDishIdea()" class="px-3 py-1 rounded-lg bg-pine-800 hover:bg-pine-700 text-gold-300 text-xs font-bold shadow transition active:scale-95">
+                    🎲 隨機幫我想一道
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="dish-tags">
+                  <button type="button" onclick="selectDishPreset('🍕 窯烤大披薩')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-gold-300/60 text-stone-800 text-xs font-medium transition">🍕 披薩</button>
+                  <button type="button" onclick="selectDishPreset('🍝 奶油培根義大利麵')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-gold-300/60 text-stone-800 text-xs font-medium transition">🍝 義大利麵</button>
+                  <button type="button" onclick="selectDishPreset('🍗 美式酥脆炸雞桶')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-gold-300/60 text-stone-800 text-xs font-medium transition">🍗 炸雞桶</button>
+                  <button type="button" onclick="selectDishPreset('🍣 綜合花壽司拼盤')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-gold-300/60 text-stone-800 text-xs font-medium transition">🍣 壽司拼盤</button>
+                  <button type="button" onclick="selectDishPreset('🍜 台式古早味炒米粉')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-gold-300/60 text-stone-800 text-xs font-medium transition">🍜 炒米粉</button>
+                  <button type="button" onclick="selectDishPreset('🥘 西班牙海鮮燉飯')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-gold-300/60 text-stone-800 text-xs font-medium transition">🥘 海鮮燉飯</button>
+                </div>
+                <p id="dish-suggestion-result" class="hidden mt-2.5 text-xs font-bold text-burgundy-700 bg-burgundy-700/10 px-3 py-1.5 rounded-lg"></p>
+              </div>
+            </div>
+
+            <!-- 任務二：【紅綠零食大對決】 -->
+            <div class="rounded-2xl bg-cream-100/90 border-2 border-burgundy-700/25 p-5 sm:p-6 shadow-sm relative overflow-hidden">
+              <div class="absolute top-0 right-0 px-3 py-1 bg-burgundy-700 text-gold-300 text-xs font-bold rounded-bl-xl">
+                MISSION 02
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-burgundy-800 mb-2 pr-20">
+                2️⃣ 【紅綠零食大對決】
+              </h3>
+              <p class="text-stone-800 text-sm sm:text-base leading-relaxed font-medium mb-4">
+                請準備<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-burgundy-700 text-white text-xs sm:text-sm font-bold">紅色</span>與<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-pine-800 text-white text-xs sm:text-sm font-bold">綠色</span>包裝的零食來對決！考驗默契的時候到了——請盡量挑<span class="underline decoration-burgundy-600 decoration-2 underline-offset-4 font-bold text-burgundy-800">「不會跟別人重複」</span>的零食，看誰最會挖寶！
+              </p>
+
+              <!-- 遊戲玩法 Instagram Reel 按鈕 -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a href="https://www.instagram.com/reel/DD_S5hpBNo6/?fqnt=MWlpOW1vYmN0NGNuNQ==" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-pine-800 hover:from-burgundy-700 hover:to-pine-700 text-cream-50 font-bold text-sm sm:text-base shadow-lg border border-gold-400/50 transition transform hover:-translate-y-0.5 active:scale-95">
+                  <span>🎬 偷看遊戲玩法 (Instagram Reel)</span>
+                  <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+                <button type="button" onclick="spinSnackIdea()" class="px-4 py-3.5 rounded-xl bg-white hover:bg-cream-200 text-pine-900 font-bold text-xs sm:text-sm border border-gold-500/40 shadow-sm transition active:scale-95">
+                  🎁 紅綠挖寶靈感
+                </button>
+              </div>
+              <p id="snack-suggestion-result" class="hidden mt-3 text-xs font-bold text-pine-900 bg-pine-800/10 px-3 py-2 rounded-lg"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 互動式 LINE 報名接龍小幫手 -->
+        <section class="rounded-2xl bg-gradient-to-br from-pine-900 to-pine-950 text-cream-50 p-5 sm:p-7 border border-gold-500/60 shadow-xl mb-7">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="text-2xl">📝</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-gold-300">
+              LINE 群組報名接龍小幫手
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-cream-200/85 mb-4">
+            填寫下方資料自動產生報名格式，一鍵複製貼回 LINE 群組喊聲卡位！
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label for="guest-name" class="block text-xs text-gold-300 font-medium mb-1">參加者名字 / 暱稱</label>
+              <input id="guest-name" type="text" placeholder="例如：小美" oninput="updateRsvpPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-pine-800/90 border border-gold-500/40 text-cream-50 placeholder-cream-200/40 text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="guest-time" class="block text-xs text-gold-300 font-medium mb-1">預計抵達時間</label>
+              <select id="guest-time" onchange="updateRsvpPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-pine-800/90 border border-gold-500/40 text-cream-50 text-sm focus:outline-none focus:border-gold-400">
+                <option value="12/25 17:30 準時開趴！">12/25 17:30 準時開趴！</option>
+                <option value="12/25 18:00 左右抵達">12/25 18:00 左右抵達</option>
+                <option value="12/25 18:30 後下班趕過去">12/25 18:30 後下班趕過去</option>
+                <option value="12/25 19:00 後續攤加入">12/25 19:00 後續攤加入</option>
+              </select>
+            </div>
+            <div>
+              <label for="guest-dish" class="block text-xs text-gold-300 font-medium mb-1">1️⃣ 認領主食（先喊先贏）</label>
+              <input id="guest-dish" type="text" placeholder="例如：窯烤大披薩" oninput="updateRsvpPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-pine-800/90 border border-gold-500/40 text-cream-50 placeholder-cream-200/40 text-sm focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <!-- 即時報名訊息預覽框 -->
+          <div class="rounded-xl bg-black/35 border border-gold-500/30 p-3.5 mb-3.5">
+            <div class="text-[11px] text-gold-300/80 mb-1">📋 LINE 報名回覆預覽：</div>
+            <pre id="rsvp-preview-text" class="font-sans text-xs sm:text-sm text-cream-100 whitespace-pre-wrap leading-relaxed"></pre>
+          </div>
+
+        <!-- 主辦人專用：一鍵複製完整邀請文案與分享網址 -->
+        <div class="pt-4 border-t border-gold-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-stone-600 text-center sm:text-left">
+            想把整份派對邀請或網頁連結轉貼到 LINE 群組嗎？
+          </p>
+          <div class="w-full sm:w-auto flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="copyShareLink()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-gold-300 text-xs sm:text-sm font-bold shadow transition active:scale-95 flex items-center justify-center gap-1.5">
+              <span>🔗 複製網頁連結</span>
+            </button>
+            <button type="button" onclick="copyFullInvitation()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-600 text-cream-50 text-xs sm:text-sm font-bold shadow transition active:scale-95 flex items-center justify-center gap-1.5">
+              <span>📋 複製邀請文案</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- 頁尾祝福 -->
+    <footer class="text-center mt-8 text-cream-200/70 text-xs space-y-1">
+      <p>🎄 Wishing You a Warm &amp; Joyful Christmas Housewarming 🥂</p>
+      <p>貞儀聖誕喬遷趴趴趴 · 12 月 25 日 17:30 不見不散</p>
+    </footer>
+  </main>
+
+  <!-- 複製成功提示 Toast -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-5 py-3 rounded-full bg-pine-950 text-gold-300 border border-gold-400 shadow-2xl text-sm font-bold flex items-center gap-2">
+      <span>✅</span>
+      <span id="toast-message">已複製到剪貼簿！</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. 信封拆封互動
+     */
+    function openInvitation() {
+      const overlay = document.getElementById('envelope-overlay');
+      const main = document.getElementById('main-invitation');
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        main.classList.remove('opacity-0');
+        main.classList.add('animate-reveal');
+      }, 650);
+    }
+
+    /**
+     * 2. 飄雪粒子畫布特效 (自適應螢幕尺寸)
+     */
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+    let snowEnabled = true;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnowflakes() {
+      const count = Math.min(75, Math.floor(window.innerWidth / 16));
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 3 + 1.2,
+          speedY: Math.random() * 1.1 + 0.45,
+          speedX: (Math.random() - 0.5) * 0.6,
+          opacity: Math.random() * 0.65 + 0.25
+        });
+      }
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        for (const flake of snowflakes) {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 240, ${flake.opacity})`;
+          ctx.fill();
+
+          flake.y += flake.speedY;
+          flake.x += flake.speedX + Math.sin(flake.y * 0.015) * 0.25;
+
+          if (flake.y > canvas.height) {
+            flake.y = -5;
+            flake.x = Math.random() * canvas.width;
+          }
+          if (flake.x > canvas.width) flake.x = 0;
+          if (flake.x < 0) flake.x = canvas.width;
+        }
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      showToast(snowEnabled ? '❄️ 已開啟聖誕飄雪' : '✨ 已暫停飄雪');
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initSnowflakes();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initSnowflakes();
+      animateSnow();
+      updateRsvpPreview();
+    });
+
+    /**
+     * 3. Web Audio API 聖誕八音盒旋律生成器 (無外部音檔依賴)
+     */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let musicTimer = null;
+
+    // 《We Wish You a Merry Christmas》簡譜頻率
+    const melodyNotes = [
+      { f: 261.63, d: 0.35 }, // C4
+      { f: 349.23, d: 0.35 }, // F4
+      { f: 349.23, d: 0.18 }, // F4
+      { f: 392.00, d: 0.18 }, // G4
+      { f: 349.23, d: 0.18 }, // F4
+      { f: 329.63, d: 0.18 }, // E4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 392.00, d: 0.35 }, // G4
+      { f: 392.00, d: 0.18 }, // G4
+      { f: 440.00, d: 0.18 }, // A4
+      { f: 392.00, d: 0.18 }, // G4
+      { f: 349.23, d: 0.18 }, // F4
+      { f: 329.63, d: 0.35 }, // E4
+      { f: 261.63, d: 0.35 }, // C4
+      { f: 261.63, d: 0.35 }, // C4
+      { f: 440.00, d: 0.35 }, // A4
+      { f: 440.00, d: 0.18 }, // A4
+      { f: 466.16, d: 0.18 }, // Bb4
+      { f: 440.00, d: 0.18 }, // A4
+      { f: 392.00, d: 0.18 }, // G4
+      { f: 349.23, d: 0.35 }, // F4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 261.63, d: 0.18 }, // C4
+      { f: 261.63, d: 0.18 }, // C4
+      { f: 293.66, d: 0.35 }, // D4
+      { f: 392.00, d: 0.35 }, // G4
+      { f: 329.63, d: 0.35 }, // E4
+      { f: 349.23, d: 0.70 }  // F4
+    ];
+
+    function playChimeNote(freq, duration) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.4);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration * 1.45);
+    }
+
+    function toggleFestiveMusic() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+
+      if (isPlayingMusic) {
+        isPlayingMusic = false;
+        clearTimeout(musicTimer);
+        icon.textContent = '🔕';
+        label.textContent = '聖誕鈴聲';
+        showToast('🔕 已關閉聖誕八音盒');
+        return;
+      }
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      isPlayingMusic = true;
+      icon.textContent = '🔔';
+      label.textContent = '播放中';
+      showToast('🎶 聖誕八音盒音樂已開啟');
+
+      let idx = 0;
+      function step() {
+        if (!isPlayingMusic) return;
+        const note = melodyNotes[idx];
+        playChimeNote(note.f, note.d);
+        idx = (idx + 1) % melodyNotes.length;
+        musicTimer = setTimeout(step, note.d * 1050);
+      }
+      step();
+    }
+
+    /**
+     * 4. 派對主食 & 紅綠零食靈感互動工具
+     */
+    const dishPool = [
+      '🍕 瑪格麗特＋夏威夷雙拼大披薩',
+      '🍝 蒜香白酒蛤蜊義大利麵',
+      '🍗 韓式洋釀＋原味半半炸雞',
+      '🍣 鮭魚炙燒綜合壽司盛合',
+      '🍜 金瓜炒米粉（超有喬遷台味！）',
+      '🥟 黃金鍋貼＋酸辣湯組合',
+      '🌯 墨西哥牛肉捲餅分享盒',
+      '🍛 日式咖哩可樂餅便當分享盤'
+    ];
+
+    const snackPool = [
+      '❤️ 紅色：經典紅包裝品客／樂事原味 ｜ 💚 綠色：海苔口味洋芋片／抹茶Pocky',
+      '❤️ 紅色：草莓口味乖乖／新貴派 ｜ 💚 綠色：五香乖乖（鎮宅必備！）',
+      '❤️ 紅色：可口可樂／蔓越莓氣泡飲 ｜ 💚 綠色：雪碧／宇治抹茶拿鐵罐裝',
+      '❤️ 紅色：義美小泡芙（草莓紅盒） ｜ 💚 綠色：七七乳加抹茶／薄荷巧克力',
+      '❤️ 紅色：辣味多力多滋（紅包裝） ｜ 💚 綠色：蔬菜餅乾／青箭口香糖大包裝'
+    ];
+
+    function selectDishPreset(dishName) {
+      const dishInput = document.getElementById('guest-dish');
+      dishInput.value = dishName;
+      updateRsvpPreview();
+      const box = document.getElementById('dish-suggestion-result');
+      box.textContent = `✨ 已幫你填入報名欄：「${dishName}」，趕快複製去群組卡位！`;
+      box.classList.remove('hidden');
+    }
+
+    function spinDishIdea() {
+      const randomDish = dishPool[Math.floor(Math.random() * dishPool.length)];
+      selectDishPreset(randomDish);
+    }
+
+    function spinSnackIdea() {
+      const randomSnack = snackPool[Math.floor(Math.random() * snackPool.length)];
+      const box = document.getElementById('snack-suggestion-result');
+      box.textContent = `💡 挖寶靈感：${randomSnack}`;
+      box.classList.remove('hidden');
+    }
+
+    /**
+     * 5. LINE 報名訊息產生器與一鍵複製 (使用 document.execCommand('copy') 確保最佳相容性)
+     */
+    function updateRsvpPreview() {
+      const nameInput = document.getElementById('guest-name');
+      const name = nameInput ? (nameInput.value.trim() || '（請填寫名字）') : '（請填寫名字）';
+      const time = document.getElementById('guest-time').value;
+      const dish = document.getElementById('guest-dish').value.trim() || '（待認領主食）';
+
+      const text =
+`🎄【貞儀聖誕喬遷趴 報名＋1】
+👤 參加者：${name}
+⏰ 抵達時間：${time}
+🍽️ 認領主食：${dish}`;
+
+      document.getElementById('rsvp-preview-text').textContent = text;
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('⚠️ 複製失敗，請手動長按文字複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyRsvpMessage() {
+      const text = document.getElementById('rsvp-preview-text').textContent;
+      fallbackCopyText(text, '📲 已複製報名訊息！快貼到 LINE 群組卡位吧');
+    }
+
+    function copyFullInvitation() {
+      const pageUrl = window.location.href.startsWith('http') ? `\n\n💌 點擊開啟聖誕電子邀請函：\n${window.location.href}` : '';
+      const fullText =
+`Ho Ho Ho～ 🎅 聖誕節一起來貞儀的新家暖屋開趴吧！🥂✨
+
+🏠 活動主題：貞儀聖誕喬遷趴趴趴
+
+🗓️ 派對時間：12 月 25 日（五）17:30
+
+✨ 派對兩大任務：
+1️⃣ 【暖胃主食局】 每人帶「一道主食」來分享，留言區先喊先贏，避免撞菜！
+
+2️⃣ 【紅綠零食大對決】 請準備紅色與綠色包裝的零食來對決！考驗默契的時候到了——請盡量挑「不會跟別人重複」的零食，看誰最會挖寶！
+（玩法 👉 https://www.instagram.com/reel/DD_S5hpBNo6/?fqnt=MWlpOW1vYmN0NGNuNQ== ）${pageUrl}`;
+
+      fallbackCopyText(fullText, '📋 已複製完整邀請文案！可直接貼上 LINE');
+    }
+
+    function copyShareLink() {
+      const url = window.location.href;
+      fallbackCopyText(url, '🔗 已複製邀請函網址！可直接貼到 LINE 群組');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const label = document.getElementById('toast-message');
+      label.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
